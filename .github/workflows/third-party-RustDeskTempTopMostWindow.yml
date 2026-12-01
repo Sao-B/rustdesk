@@ -48,6 +48,7 @@ jobs:
       - name: Build the project
         run: |
           cd RustDeskTempTopMostWindow && git checkout ecd8d6a139eee76845ea66423fb739af450fda90
+          (Get-Content WindowInjection/dllmain.cpp) -replace 'graphics\.DrawImage\(bitmap, dest\);', '// disabled for pure black privacy screen' | Set-Content WindowInjection/dllmain.cpp
           msbuild ${{ env.project_path }} -p:Configuration=${{ inputs.configuration }} -p:Platform=${{ inputs.platform }} /p:TargetVersion=${{ inputs.target_version }}
 
       - name: Archive build artifacts
